@@ -1,0 +1,24 @@
+[Unit]
+Description=Unbound DNS-over-TLS forwarder for Pi-hole
+Documentation=https://github.com/klutchell/unbound-docker
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+Label=app=pihole
+ContainerName=unbound
+Image=docker.io/klutchell/unbound:1.26.3
+# Host network, but the config listens on 127.0.0.1:5335 only.
+Network=host
+# Full config replaces the image default (which would bind port 53).
+# Copy unbound.conf from this directory to the path below first.
+Volume=/etc/containers/unbound/unbound.conf:/etc/unbound/unbound.conf:ro
+NoNewPrivileges=true
+DropCapability=ALL
+AddCapability=SETUID SETGID
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

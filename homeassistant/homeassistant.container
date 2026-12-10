@@ -1,0 +1,29 @@
+[Unit]
+Description=Home Assistant
+Documentation=https://www.home-assistant.io/installation/linux#docker-compose
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+Label=app=homeassistant
+ContainerName=homeassistant
+# Pin a release; override it from a drop-in (homeassistant.container.d/*.conf)
+Image=ghcr.io/home-assistant/home-assistant:2026.12.1
+# Host networking is required for discovery (mDNS/zeroconf, SSDP) and for
+# local push from devices such as Shelly and ESPHome. UI on port 8123.
+Network=host
+Volume=homeassistant.volume:/config:Z
+Environment=TZ=UTC
+# Bluetooth: talk to the host's BlueZ over D-Bus
+Volume=/run/dbus:/run/dbus:ro
+AddCapability=NET_ADMIN NET_RAW
+NoNewPrivileges=true
+# Uncomment to pass through a USB radio (Zigbee/Thread/Z-Wave stick)
+#AddDevice=/dev/serial/by-id/usb-XXXX
+
+[Service]
+Restart=always
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=Home Assistant configuration
+
+[Volume]
+VolumeName=homeassistant
+Label=app=homeassistant
