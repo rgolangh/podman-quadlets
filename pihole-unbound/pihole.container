@@ -1,0 +1,40 @@
+[Unit]
+Description=Pi-hole DNS sinkhole (host network, Unbound upstream)
+Documentation=https://docs.pi-hole.net/docker/
+Wants=network-online.target unbound.service
+After=network-online.target unbound.service
+
+[Container]
+Label=app=pihole
+ContainerName=pihole
+# Pin a release tag; override it from a drop-in (pihole.container.d/*.conf)
+Image=docker.io/pihole/pihole:2026.11.0
+# Host networking: real client IPs in the query log, works on every host
+# interface (LAN and VPN), and the host firewall is the single gate.
+# The host must not run another DNS server on port 53.
+Network=host
+Volume=pihole.volume:/etc/pihole:Z
+Environment=TZ=UTC
+Environment=FTLCONF_dns_listeningMode=all
+# Only upstream: the local Unbound resolver (see unbound.container)
+Environment=FTLCONF_dns_upstreams=127.0.0.1#5335
+Environment=FTLCONF_dns_dnssec=false
+# Web UI over HTTPS only, on port 8443 (self-signed certificate)
+Environment=FTLCONF_webserver_port=8443s
+# The host keeps its own clock; don't run Pi-hole's NTP server or client
+Environment=FTLCONF_ntp_ipv4_active=false
+Environment=FTLCONF_ntp_ipv6_active=false
+Environment=FTLCONF_ntp_sync_active=false
+# Admin password from a Podman secret. Create it once before starting:
+#   printf '%s' 'a-long-random-password' | podman secret create pihole_webpasswd -
+Secret=pihole_webpasswd,type=mount,mode=0400
+Environment=WEBPASSWORD_FILE=pihole_webpasswd
+# FTL gets its capabilities from file caps, so NoNewPrivileges must stay off.
+AddCapability=SYS_NICE
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

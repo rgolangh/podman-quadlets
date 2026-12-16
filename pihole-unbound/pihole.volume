@@ -1,0 +1,6 @@
+[Unit]
+Description=Pi-hole configuration and databases
+
+[Volume]
+VolumeName=pihole
+Label=app=pihole
