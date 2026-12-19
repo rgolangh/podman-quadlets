@@ -51,6 +51,8 @@ podman pull ghcr.io/ggml-org/llama.cpp:server-intel
 | **[wordpress](wordpress/)** | 8080 | Full WordPress stack with a MariaDB database, linked via a dedicated Podman network. Just install and start blogging. |
 | **[nextcloud](nextcloud/)** | 11001 | Nextcloud All-in-One master container for rootless Podman. Manages its own sub-containers for a complete self-hosted cloud with files, calendar, and more. |
 | **[pihole](pihole/)** | 8053 | Pi-hole DNS sinkhole for network-wide ad blocking. Binds DNS to a dedicated interface IP to avoid conflicts with the host's resolver. |
+| **[pihole-unbound](pihole-unbound/)** | 53, 8443 | Pi-hole on the host network with a local Unbound forwarding over DNS-over-TLS to Cloudflare for Families (1.1.1.3). For a dedicated box such as a Raspberry Pi. |
+| **[homeassistant](homeassistant/)** | 8123 | Home Assistant Container on the host network for device discovery (Shelly, ESPHome, mDNS) and Bluetooth over D-Bus. |
 | **[maybe](maybe/)** | 3000 | Maybe personal finance app with a PostgreSQL backend. A self-hosted, open-source alternative for tracking your finances. |
 
 ---

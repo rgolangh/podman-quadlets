@@ -13,7 +13,13 @@ Network=pihole.network
 Volume=pihole.volume:/etc/pihole:Z
 Volume=pihole-dnsmasq.volume:/etc/dnsmasq.d:Z
 Environment=TZ=UTC
-Environment=WEBPASSWORD=password
+# Pi-hole v6: required when the container sits on a bridge network
+Environment=FTLCONF_dns_listeningMode=all
+# Admin password comes from a Podman secret, never from this file.
+# Create it once before starting:
+#   printf '%s' 'a-long-random-password' | podman secret create pihole_webpasswd -
+Secret=pihole_webpasswd,type=mount,mode=0400
+Environment=WEBPASSWORD_FILE=pihole_webpasswd
 # Web Interface on port 8053
 # Either add an ip to listen on the hosting machine (here 192.168.0.250)
 # or leave empty to listen on all interfaces.
